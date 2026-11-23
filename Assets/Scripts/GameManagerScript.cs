@@ -10,6 +10,7 @@ public class GameManagerScript : MonoBehaviour
     private Vector2 mouseFirstPos;
     private Vector2 mouseLastPos;
     [SerializeField] LayerMask groundLayer;
+    [SerializeField] LayerMask unitLayer;
 
     private bool selection;
     private Rect selectionBox;
@@ -17,6 +18,8 @@ public class GameManagerScript : MonoBehaviour
     [SerializeField] private Canvas canvas;
     private float scaleUI;
 
+    [SerializeField] private int playerTeam;
+    [SerializeField] private float formationGap = 1f;
     private List<UnitScript> selectedUnits = new List<UnitScript>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -28,13 +31,14 @@ public class GameManagerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        selectedUnits.RemoveAll(u => u == null);
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             mouseFirstPos = Mouse.current.position.ReadValue();
         }
         if (Mouse.current.leftButton.isPressed && Mathf.Abs((mouseFirstPos - Mouse.current.position.ReadValue()).magnitude) > 20f)
         {
-            Debug.Log("Selection started");
+            //Debug.Log("Selection started");
             mouseLastPos = Mouse.current.position.ReadValue();
             selection = true;
             float x = Mathf.Min(mouseFirstPos.x, mouseLastPos.x);
@@ -52,7 +56,7 @@ public class GameManagerScript : MonoBehaviour
         {
             selection = false;
             selectionUI.gameObject.SetActive(false);
-            Debug.Log("Selection finished");
+            //Debug.Log("Selection finished");
             deselectUnits();
 
             float x = Mathf.Min(mouseFirstPos.x, mouseLastPos.x);
@@ -62,21 +66,43 @@ public class GameManagerScript : MonoBehaviour
             selectionBox = new Rect(x, y, width, height);
             selectUnits();
             
-            Debug.Log("Selected Unit Count: " + selectedUnits.Count);
+            //Debug.Log("Selected Unit Count: " + selectedUnits.Count);
         }
 
         if (Mouse.current.rightButton.wasReleasedThisFrame)
         {
-            Debug.Log("Move Command Issued");
-            Debug.Log("Count: " + selectedUnits.Count);
+            //Debug.Log("Move Command Issued");
+            //Debug.Log("Count: " + selectedUnits.Count);
             Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 10000f, groundLayer)) { 
-                List<Vector3> positions = getFormationPositions(hit.point, selectedUnits.Count, 2f);
-                for (int i = 0; i < selectedUnits.Count; i++)
+            if (Physics.Raycast(ray, out RaycastHit hit, 10000f, groundLayer | unitLayer))
+            {
+                UnitScript target = hit.collider.GetComponentInParent<UnitScript>();
+
+                if(target != null && target.team != playerTeam)
                 {
-                    selectedUnits[i].MoveTo(positions[i]);
+                    Debug.Log("ATTACKING ENEMY");
+
+                    foreach(UnitScript unit in selectedUnits)
+                    {
+                        unit.Attack(target);
+                    }
                 }
+                else
+                {
+                    float maxRadius = 0f;
+                    foreach (UnitScript unit in selectedUnits)
+                        maxRadius = Mathf.Max(maxRadius, unit.Radius);
+
+                    float spacing = maxRadius * 2f + formationGap;
+                    List<Vector3> positions = getFormationPositions(hit.point, selectedUnits.Count, spacing);
+                    for (int i = 0; i < selectedUnits.Count; i++)
+                    {
+                        selectedUnits[i].MoveTo(positions[i]);
+                    }
+                }
+
+
             }
         }
     }
