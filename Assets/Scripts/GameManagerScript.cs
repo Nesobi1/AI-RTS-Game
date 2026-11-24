@@ -11,6 +11,7 @@ public class GameManagerScript : MonoBehaviour
     private Vector2 mouseLastPos;
     [SerializeField] LayerMask groundLayer;
     [SerializeField] LayerMask unitLayer;
+    [SerializeField] private BuildingPlacer placer;
 
     private bool selection;
     private Rect selectionBox;
@@ -31,6 +32,7 @@ public class GameManagerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (placer.IsPlacing) return;
         selectedUnits.RemoveAll(u => u == null);
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
@@ -77,17 +79,21 @@ public class GameManagerScript : MonoBehaviour
 
             if (Physics.Raycast(ray, out RaycastHit hit, 10000f, groundLayer | unitLayer))
             {
-                UnitScript target = hit.collider.GetComponentInParent<UnitScript>();
+                Entity target = hit.collider.GetComponentInParent<Entity>();
+                Debug.Log($"Hit: {hit.collider.name}, target: {(target != null ? target.name + " team " + target.team : "none")}");
 
-                if(target != null && target.team != playerTeam)
+                if (target != null && target.team != playerTeam)
                 {
-                    Debug.Log("ATTACKING ENEMY");
 
                     foreach(UnitScript unit in selectedUnits)
                     {
                         unit.Attack(target);
                     }
+                }else if (target != null)
+                {
+
                 }
+
                 else
                 {
                     float maxRadius = 0f;

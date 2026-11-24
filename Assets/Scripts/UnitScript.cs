@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 
-public class UnitScript : MonoBehaviour
+public class UnitScript : Entity
 {
     public static List<UnitScript> all = new List<UnitScript>();
     private NavMeshAgent agent;
@@ -17,8 +17,6 @@ public class UnitScript : MonoBehaviour
     private Color originalColor;
     private Coroutine flashRoutine;
     [SerializeField] private LineRenderer tracer;
-    [SerializeField] public int team = 0;
-    [SerializeField] private float health = 100f;
     [SerializeField] private float damage = 20f;
     [SerializeField] private float fireRate = 0.5f;
     [SerializeField] private float range = 50f;
@@ -72,13 +70,14 @@ public class UnitScript : MonoBehaviour
 
 
 
-    public void Attack(UnitScript target)
+    public void Attack(Entity target)
     {
+        Debug.Log($"{name} attacking {target.name} (team {target.team})");
         if (currentOrder != null) StopCoroutine(currentOrder);
         currentOrder = StartCoroutine(AttackRoutine(target));
     }
 
-    public IEnumerator AttackRoutine(UnitScript target)
+    public IEnumerator AttackRoutine(Entity target)
     {
         yield return null;
         while (target != null)
@@ -92,7 +91,7 @@ public class UnitScript : MonoBehaviour
             else
             {
                 if (health <= 0) yield break;
-                if (target.health <= 0) break;
+                if (!target.IsAlive) break;
 
                 agent.ResetPath();
                 agent.velocity = Vector3.zero;
@@ -112,22 +111,22 @@ public class UnitScript : MonoBehaviour
 
         }
 
-        UnitScript next = FindNearestEnemy(sightRange);
+        Entity next = FindNearestEnemy(sightRange);
         if (next != null)
             Attack(next);
         else
             currentOrder = null;
     }
 
-    private UnitScript FindNearestEnemy(float searchRange)
+    private Entity FindNearestEnemy(float searchRange)
     {
-        UnitScript nearest = null;
+        Entity nearest = null;
         float nearestDist = searchRange * searchRange;
 
         foreach (UnitScript unit in all)
         {
             float dist = (unit.transform.position - transform.position).sqrMagnitude;
-            if (unit.team != team && unit.health > 0 && dist < nearestDist)
+            if (unit.team != team && unit.IsAlive && dist < nearestDist)
             {
                 nearest = unit;
                 nearestDist = dist;
@@ -137,20 +136,15 @@ public class UnitScript : MonoBehaviour
         return nearest;
     }
 
-    
 
-    public void TakeDamage(float damage, UnitScript attacker)
+
+    public override void TakeDamage(float damage, Entity attacker)
     {
-        Debug.Log("ENEMY OF TEAM " + team + " TOOK " + damage + " DAMAGE");
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(Flash());
 
-        health -= damage;
-        if (health <= 0)
-        {
-            Destroy(gameObject);
-            return;
-        }
+        base.TakeDamage(damage, attacker);
+        if (!IsAlive) return;
 
         if (currentOrder == null && attacker != null)
             Attack(attacker);

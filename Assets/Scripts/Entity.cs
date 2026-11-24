@@ -1,0 +1,16 @@
+using UnityEngine;
+
+public class Entity : MonoBehaviour
+{
+    public int team = 0;
+    [SerializeField] protected float health = 100f;
+
+    public bool IsAlive => health > 0;
+
+    public virtual void TakeDamage(float damage, Entity attacker)
+    {
+        health -= damage;
+        if (health <= 0)
+            Destroy(gameObject);
+    }
+}
