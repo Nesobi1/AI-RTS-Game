@@ -26,18 +26,33 @@ public class TrainMenu : MonoBehaviour
             Destroy(child.gameObject);
 
         UnitTrainer trainer = shownBuilding != null ? shownBuilding.GetComponent<UnitTrainer>() : null;
-        if (trainer == null)
+        TechResearch research = shownBuilding != null ? shownBuilding.GetComponent<TechResearch>() : null;
+        if (trainer == null && research == null)
         {
             trainPanel.SetActive(false);
             return;
         }
 
         trainPanel.SetActive(true);
-        foreach (UnitScript unit in trainer.TrainableUnits)
+        if (trainer != null)
+        {
+            foreach (UnitScript unit in trainer.TrainableUnits)
+            {
+                Button button = Instantiate(buttonTemplate, content);
+                button.GetComponentInChildren<TMP_Text>().text = unit.name;
+                button.onClick.AddListener(() => trainer.Train(unit));
+            }
+        }
+
+        if (research != null && research.CanResearch)
         {
             Button button = Instantiate(buttonTemplate, content);
-            button.GetComponentInChildren<TMP_Text>().text = unit.name;
-            button.onClick.AddListener(() => trainer.Train(unit));
+            button.GetComponentInChildren<TMP_Text>().text = "Research " + research.TechName;
+            button.onClick.AddListener(() =>
+            {
+                research.Research();
+                Rebuild();
+            });
         }
     }
 }

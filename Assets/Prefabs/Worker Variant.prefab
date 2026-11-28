@@ -25,8 +25,12 @@ PrefabInstance:
       value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
-      propertyPath: sightRange
+      propertyPath: unitClass
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: sightRange
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: cost.crypto

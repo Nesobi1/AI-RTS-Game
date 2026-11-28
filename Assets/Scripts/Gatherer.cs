@@ -72,7 +72,7 @@ public class Gatherer : MonoBehaviour
 
     private Collider FindDropOff()
     {
-        foreach (DropOff dropOff in FindObjectsByType<DropOff>(FindObjectsSortMode.None))
+        foreach (DropOff dropOff in FindObjectsByType<DropOff>())
         {
             BuildingScript building = dropOff.GetComponent<BuildingScript>();
             if (building != null && building.team == unit.team)

@@ -1,7 +1,5 @@
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -22,6 +20,9 @@ public class UnitScript : Entity
     [SerializeField] private float range = 50f;
     [SerializeField] private float sightRange = 75f;
     [SerializeField] private float trainTime = 5f;
+    [SerializeField] private UnitClass unitClass = UnitClass.Soldier;
+    public UnitClass Class => unitClass;
+    public float SightRange => sightRange;
     public float TrainTime => trainTime;
     public NavMeshAgent Agent => agent;
 
@@ -105,7 +106,7 @@ public class UnitScript : Entity
                 tracer.enabled = true;
 
 
-                target.TakeDamage(damage, this);
+                target.TakeDamage(damage * Counters.Multiplier(unitClass, target) * TechManager.DamageMultiplier(team), this);
 
                 yield return new WaitForSeconds(0.05f);
                 tracer.enabled = false;

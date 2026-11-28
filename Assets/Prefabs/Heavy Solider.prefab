@@ -73,6 +73,10 @@ PrefabInstance:
       value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
+      propertyPath: unitClass
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
       propertyPath: cost.crypto
       value: 200
       objectReference: {fileID: 0}

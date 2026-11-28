@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -27,6 +25,7 @@ public class GameManagerScript : MonoBehaviour
     private List<UnitScript> selectedUnits = new List<UnitScript>();
     private BuildingScript selectedBuilding;
     public BuildingScript SelectedBuilding => selectedBuilding;
+    public int PlayerTeam => playerTeam;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -129,9 +128,12 @@ public class GameManagerScript : MonoBehaviour
                 else if (target != null && target.team != playerTeam)
                 {
 
-                    foreach(UnitScript unit in selectedUnits)
+                    if (FogOfWar.Instance == null || FogOfWar.Instance.IsKnown(target))
                     {
-                        unit.Attack(target);
+                        foreach(UnitScript unit in selectedUnits)
+                        {
+                            unit.Attack(target);
+                        }
                     }
                 }else if (target != null)
                 {

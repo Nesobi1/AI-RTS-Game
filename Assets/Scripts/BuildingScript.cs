@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BuildingScript : Entity
 {
+    public static List<BuildingScript> all = new List<BuildingScript>();
     [SerializeField] private Vector2Int size = new Vector2Int(2, 2);
     public Vector2Int Size => size;
     private Vector2Int startCell;
@@ -12,6 +14,16 @@ public class BuildingScript : Entity
     {
         startCell = WorldGrid.Instance.GetStartCell(transform.position, Size);
         WorldGrid.Instance.SetOccupant(startCell, Size, this);
+    }
+
+    void OnEnable()
+    {
+        all.Add(this);
+    }
+
+    void OnDisable()
+    {
+        all.Remove(this);
     }
 
     void OnDestroy()

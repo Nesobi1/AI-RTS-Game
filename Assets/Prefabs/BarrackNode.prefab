@@ -261,6 +261,7 @@ GameObject:
   - component: {fileID: 867647013796734661}
   - component: {fileID: 3716056135964073689}
   - component: {fileID: 3644149732674971984}
+  - component: {fileID: 7844622566976427035}
   m_Layer: 8
   m_Name: BarrackNode
   m_TagString: Untagged
@@ -305,6 +306,7 @@ MonoBehaviour:
     nanofiber: 200
     sustenance: 0
   size: {x: 3, y: 1}
+  requiredTerrain: 0
 --- !u!114 &3644149732674971984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,3 +324,22 @@ MonoBehaviour:
   - {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
   - {fileID: 5839744964220535124, guid: 2d404c8503f3bdb4c92ee54d456c4956, type: 3}
   spawnPoint: {fileID: 711073576417149310}
+--- !u!114 &7844622566976427035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5872754225614528644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 079515ba730d49b45b3fc740075bc6e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TechResearch
+  techName: Smart Ammo
+  cost:
+    crypto: 100
+    nanofiber: 100
+    sustenance: 0
+  researchTime: 20
+  damageBonus: 0.25
