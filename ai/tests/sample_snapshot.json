@@ -1,0 +1,27 @@
+{
+  "team": 0, "time": 420.0, "mapWidth": 100, "mapHeight": 100,
+  "resources": {"crypto": 650, "nanofiber": 500, "sustenance": 120},
+  "units": [
+    {"id": 1, "type": "Worker", "x": 15, "z": 9, "health": 60.0, "idle": false},
+    {"id": 2, "type": "Worker", "x": 15, "z": 9, "health": 60.0, "idle": false},
+    {"id": 3, "type": "Worker", "x": 10, "z": 6, "health": 60.0, "idle": true},
+    {"id": 7, "type": "Soldier", "x": 12, "z": 14, "health": 100.0, "idle": true},
+    {"id": 8, "type": "Soldier", "x": 12, "z": 15, "health": 100.0, "idle": true},
+    {"id": 9, "type": "Netrunner", "x": 13, "z": 14, "health": 70.0, "idle": true}
+  ],
+  "buildings": [
+    {"id": 4, "type": "TownCenter", "x": 7, "z": 7, "health": 2000.0, "canTrain": ["Worker"], "trainingQueue": 0, "research": "", "researching": false},
+    {"id": 5, "type": "Barrack", "x": 9, "z": 10, "health": 1000.0, "canTrain": ["Soldier", "Netrunner", "Heavy"], "trainingQueue": 0, "research": "Smart Ammo", "researching": false},
+    {"id": 6, "type": "CryptoMine", "x": 15, "z": 9, "health": 500.0, "canTrain": [], "trainingQueue": 0, "research": "", "researching": false}
+  ],
+  "visibleEnemies": [
+    {"id": 40, "type": "Heavy", "x": 18, "z": 20, "health": 350.0},
+    {"id": 41, "type": "Soldier", "x": 19, "z": 21, "health": 100.0}
+  ],
+  "rememberedEnemyBuildings": [{"id": 30, "type": "Barrack", "x": 80, "z": 85, "health": -1}],
+  "researchedTech": [],
+  "knownResourceTiles": [
+    {"type": "Crypto", "x": 15, "z": 9, "hasExtractor": true},
+    {"type": "Nanofiber", "x": 20, "z": 5, "hasExtractor": false}
+  ]
+}

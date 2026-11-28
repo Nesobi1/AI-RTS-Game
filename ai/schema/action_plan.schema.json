@@ -1,0 +1,143 @@
+{
+  "$defs": {
+    "Action": {
+      "properties": {
+        "type": {
+          "enum": [
+            "TRAIN",
+            "BUILD",
+            "GATHER",
+            "RESEARCH",
+            "ATTACK",
+            "DEFEND"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "unit_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "Worker",
+                "Soldier",
+                "Netrunner",
+                "Heavy"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Type"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count"
+        },
+        "building_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "Barrack",
+                "CryptoMine",
+                "NanofiberFactory",
+                "NutriantVat"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Building Type"
+        },
+        "resource": {
+          "anyOf": [
+            {
+              "enum": [
+                "Crypto",
+                "Nanofiber"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resource"
+        },
+        "tech": {
+          "anyOf": [
+            {
+              "const": "Smart Ammo",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tech"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "reason": {
+          "maxLength": 200,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "reason"
+      ],
+      "title": "Action",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "summary": {
+      "maxLength": 400,
+      "title": "Summary",
+      "type": "string"
+    },
+    "actions": {
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "maxItems": 5,
+      "title": "Actions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "summary",
+    "actions"
+  ],
+  "title": "ActionPlan",
+  "type": "object"
+}

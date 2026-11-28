@@ -17,6 +17,30 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: health
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: damage
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: fireRate
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: range
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: sightRange
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 8779228274652961917, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: m_Speed
+      value: 33
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: cost.crypto
       value: 100
       objectReference: {fileID: 0}
