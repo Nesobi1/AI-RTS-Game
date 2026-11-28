@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Fusion;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -25,7 +26,8 @@ public class UnitScript : Entity
     public float SightRange => sightRange;
     public float TrainTime => trainTime;
     public NavMeshAgent Agent => agent;
-    public bool IsIdle => currentOrder == null;
+    public bool IsIdle => !IsNetworked || HasStateAuthority ? currentOrder == null : (bool)NetIdle;
+    [Networked] public NetworkBool NetIdle { get; set; }
     public bool CanAttack => damage > 0;
 
     private UnitScript currentTarget;
@@ -39,16 +41,33 @@ public class UnitScript : Entity
         originalColor = bodyRenderer.material.color;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public override void Spawned()
     {
-
+        base.Spawned();
+        tracer.material.color = team == 0 ? new Color(1f, 0.25f, 0.25f) : new Color(0.3f, 0.6f, 1f);
+        if (HasStateAuthority)
+        {
+            agent.updatePosition = false;
+            agent.updateRotation = false;
+            agent.Warp(transform.position);
+        }
+        else
+        {
+            agent.enabled = false;
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public override void FixedUpdateNetwork()
     {
+        if (!HasStateAuthority) return;
 
+        transform.position = agent.nextPosition;
+        Vector3 velocity = agent.velocity;
+        velocity.y = 0f;
+        if (velocity.sqrMagnitude > 0.01f)
+            transform.rotation = Quaternion.LookRotation(velocity);
+
+        NetIdle = currentOrder == null;
     }
 
 
@@ -104,16 +123,12 @@ public class UnitScript : Entity
                 agent.velocity = Vector3.zero;
                 transform.LookAt(target.transform);
 
-                tracer.SetPosition(0, transform.position);
-                tracer.SetPosition(1, target.transform.position);
-                tracer.enabled = true;
+                RPC_Shot(transform.position, target.transform.position);
 
 
                 target.TakeDamage(damage * Counters.Multiplier(unitClass, target) * TechManager.DamageMultiplier(team), this);
 
-                yield return new WaitForSeconds(0.05f);
-                tracer.enabled = false;
-                yield return new WaitForSeconds(fireRate - 0.05f);
+                yield return new WaitForSeconds(fireRate);
             }
 
         }
@@ -161,14 +176,34 @@ public class UnitScript : Entity
 
     public override void TakeDamage(float damage, Entity attacker)
     {
-        if (flashRoutine != null) StopCoroutine(flashRoutine);
-        flashRoutine = StartCoroutine(Flash());
-
+        RPC_Flash();
         base.TakeDamage(damage, attacker);
         if (!IsAlive) return;
 
         if (currentOrder == null && attacker != null)
             Attack(attacker);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_Shot(Vector3 from, Vector3 to)
+    {
+        StartCoroutine(ShowTracer(from, to));
+    }
+
+    private IEnumerator ShowTracer(Vector3 from, Vector3 to)
+    {
+        tracer.SetPosition(0, from);
+        tracer.SetPosition(1, to);
+        tracer.enabled = true;
+        yield return new WaitForSeconds(0.05f);
+        tracer.enabled = false;
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_Flash()
+    {
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        flashRoutine = StartCoroutine(Flash());
     }
 
     IEnumerator Flash()

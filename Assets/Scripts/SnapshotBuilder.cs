@@ -30,7 +30,7 @@ public static class SnapshotBuilder
             {
                 snapshot.units.Add(new OwnUnitInfo
                 {
-                    id = unit.Id,
+                    id = unit.EntityId,
                     type = unit.TypeName,
                     x = cell.x,
                     z = cell.y,
@@ -52,7 +52,7 @@ public static class SnapshotBuilder
             {
                 OwnBuildingInfo info = new OwnBuildingInfo
                 {
-                    id = building.Id,
+                    id = building.EntityId,
                     type = building.TypeName,
                     x = cell.x,
                     z = cell.y,
@@ -122,7 +122,7 @@ public static class SnapshotBuilder
     {
         return new EnemyInfo
         {
-            id = entity.Id,
+            id = entity.EntityId,
             type = entity.TypeName,
             x = cell.x,
             z = cell.y,

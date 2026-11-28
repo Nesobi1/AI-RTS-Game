@@ -19,7 +19,7 @@ public class ResourceProducer : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(interval);
-            ResourceManager.Instance.Add(building.team, type, amount);
+            if (NetworkGame.IsAuthority) ResourceManager.Instance.Add(building.team, type, amount);
         }
     }
 }

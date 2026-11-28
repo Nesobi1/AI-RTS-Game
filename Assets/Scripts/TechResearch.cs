@@ -31,7 +31,7 @@ public class TechResearch : MonoBehaviour
     {
         inProgress = true;
         yield return new WaitForSeconds(researchTime);
-        TechManager.Complete(building.team, techName, damageBonus);
+        NetworkGame.CompleteTech(building.team, techName, damageBonus);
         inProgress = false;
     }
 }

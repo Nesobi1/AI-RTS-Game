@@ -80,7 +80,8 @@ public static class AIActionExecutor
 
                     Vector2Int cell = new Vector2Int(x, z);
                     if (!CommandService.CanPlaceBuilding(team, prefab, cell)) continue;
-                    return CommandService.PlaceBuilding(team, prefab, cell) != null ? $"built at cell {x},{z}" : "placement failed";
+                    BuildingScript placed = CommandService.PlaceBuilding(team, prefab, cell);
+                    return placed != null || NetworkGame.ShouldRelay ? $"built at cell {x},{z}" : "placement failed";
                 }
 
         return ResourceManager.Instance.CanAfford(team, prefab.Cost) ? "no free spot found" : "not enough resources";

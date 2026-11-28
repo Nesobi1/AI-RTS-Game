@@ -12,10 +12,7 @@ public class AICommander : MonoBehaviour
     private const string Url = "http://127.0.0.1:8765/plan";
     private const string Token = "local-dev-token";
 
-    private static readonly Color32 PanelColor = new Color32(0x2B, 0x2B, 0x2B, 0xFF);
     private static readonly Color32 FieldColor = new Color32(0x1E, 0x1E, 0x1E, 0xFF);
-    private static readonly Color32 ButtonColor = new Color32(0x46, 0x55, 0x66, 0xFF);
-    private static readonly Color32 TextColor = new Color32(0xE8, 0xE6, 0xE1, 0xFF);
 
     private static AICommander instance;
     public static bool IsTyping => instance != null && instance.input != null && instance.input.isFocused;
@@ -185,9 +182,9 @@ public class AICommander : MonoBehaviour
         Canvas canvas = FindAnyObjectByType<Canvas>();
         ResourceBar bar = FindAnyObjectByType<ResourceBar>();
         Sprite sprite = bar != null && bar.GetComponent<Image>() != null ? bar.GetComponent<Image>().sprite : null;
-        TMP_DefaultControls.Resources resources = new TMP_DefaultControls.Resources { standard = sprite, inputField = sprite, background = sprite };
+        TMP_DefaultControls.Resources resources = UIFactory.DefaultResources();
 
-        Button toggle = CreateButton(resources, canvas.transform, "COMMANDER");
+        Button toggle = UIFactory.CreateButton(resources, canvas.transform, "COMMANDER");
         Place(toggle.GetComponent<RectTransform>(), new Vector2(-20, 20), new Vector2(180, 48));
         toggle.onClick.AddListener(() => panel.SetActive(!panel.activeSelf));
 
@@ -197,7 +194,7 @@ public class AICommander : MonoBehaviour
         Image background = panel.GetComponent<Image>();
         background.sprite = sprite;
         background.type = sprite != null ? Image.Type.Sliced : Image.Type.Simple;
-        background.color = PanelColor;
+        background.color = UIFactory.PanelColor;
 
         VerticalLayoutGroup layout = panel.GetComponent<VerticalLayoutGroup>();
         layout.padding = new RectOffset(14, 14, 14, 14);
@@ -207,16 +204,16 @@ public class AICommander : MonoBehaviour
         layout.childForceExpandWidth = true;
         layout.childForceExpandHeight = false;
 
-        TMP_Text title = CreateText(panel.transform, "STRATEGIC COMMANDER", 20);
+        TMP_Text title = UIFactory.CreateText(panel.transform, "STRATEGIC COMMANDER", 20);
         title.fontStyle = FontStyles.Bold;
-        Height(title.gameObject, 28);
+        UIFactory.Height(title.gameObject, 28);
 
         GameObject field = TMP_DefaultControls.CreateInputField(resources);
         field.transform.SetParent(panel.transform, false);
-        Height(field, 44);
+        UIFactory.Height(field, 44);
         field.GetComponent<Image>().color = FieldColor;
         input = field.GetComponent<TMP_InputField>();
-        input.textComponent.color = TextColor;
+        input.textComponent.color = UIFactory.TextColor;
         input.textComponent.fontSize = 16;
         TMP_Text placeholder = (TMP_Text)input.placeholder;
         placeholder.text = "Ask for advice...";
@@ -224,12 +221,12 @@ public class AICommander : MonoBehaviour
         placeholder.fontSize = 16;
         input.onSubmit.AddListener(_ => Ask());
 
-        askButton = CreateButton(resources, panel.transform, "ASK");
-        Height(askButton.gameObject, 40);
+        askButton = UIFactory.CreateButton(resources, panel.transform, "ASK");
+        UIFactory.Height(askButton.gameObject, 40);
         askButton.onClick.AddListener(Ask);
 
-        output = CreateText(panel.transform, "Ask a question about your situation. Plans need your approval before anything happens.", 16);
-        LayoutElement outputLayout = Height(output.gameObject, 240);
+        output = UIFactory.CreateText(panel.transform, "Ask a question about your situation. Plans need your approval before anything happens.", 16);
+        LayoutElement outputLayout = UIFactory.Height(output.gameObject, 240);
         outputLayout.flexibleHeight = 1;
         output.textWrappingMode = TextWrappingModes.Normal;
         output.overflowMode = TextOverflowModes.Ellipsis;
@@ -237,61 +234,20 @@ public class AICommander : MonoBehaviour
 
         GameObject row = new GameObject("Buttons", typeof(RectTransform), typeof(HorizontalLayoutGroup));
         row.transform.SetParent(panel.transform, false);
-        Height(row, 40);
+        UIFactory.Height(row, 40);
         HorizontalLayoutGroup rowLayout = row.GetComponent<HorizontalLayoutGroup>();
         rowLayout.spacing = 8;
         rowLayout.childControlWidth = true;
         rowLayout.childControlHeight = true;
         rowLayout.childForceExpandWidth = true;
 
-        approveButton = CreateButton(resources, row.transform, "APPROVE");
+        approveButton = UIFactory.CreateButton(resources, row.transform, "APPROVE");
         approveButton.onClick.AddListener(Approve);
-        rejectButton = CreateButton(resources, row.transform, "REJECT");
+        rejectButton = UIFactory.CreateButton(resources, row.transform, "REJECT");
         rejectButton.onClick.AddListener(Reject);
 
         SetPlanButtons(false);
         panel.SetActive(false);
-    }
-
-    private Button CreateButton(TMP_DefaultControls.Resources resources, Transform parent, string label)
-    {
-        GameObject go = TMP_DefaultControls.CreateButton(resources);
-        go.transform.SetParent(parent, false);
-
-        Button button = go.GetComponent<Button>();
-        ColorBlock colors = button.colors;
-        colors.normalColor = ButtonColor;
-        colors.highlightedColor = new Color32(0x56, 0x67, 0x7A, 0xFF);
-        colors.pressedColor = new Color32(0x36, 0x42, 0x4F, 0xFF);
-        colors.selectedColor = ButtonColor;
-        colors.disabledColor = new Color32(0x3A, 0x3A, 0x3A, 0xFF);
-        button.colors = colors;
-        go.GetComponent<Image>().color = Color.white;
-
-        TMP_Text text = go.GetComponentInChildren<TMP_Text>();
-        text.text = label;
-        text.color = TextColor;
-        text.fontSize = 18;
-        return button;
-    }
-
-    private TMP_Text CreateText(Transform parent, string content, float size)
-    {
-        GameObject go = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-        go.transform.SetParent(parent, false);
-        TextMeshProUGUI text = go.GetComponent<TextMeshProUGUI>();
-        text.text = content;
-        text.fontSize = size;
-        text.color = TextColor;
-        return text;
-    }
-
-    private static LayoutElement Height(GameObject go, float height)
-    {
-        LayoutElement element = go.AddComponent<LayoutElement>();
-        element.preferredHeight = height;
-        element.minHeight = height;
-        return element;
     }
 
     private static void Place(RectTransform rect, Vector2 position, Vector2 size)

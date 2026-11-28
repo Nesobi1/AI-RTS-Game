@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 698259727530771124, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
+      propertyPath: SortKey
+      value: 889395683
+      objectReference: {fileID: 0}
     - target: {fileID: 756003368429015254, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
       propertyPath: m_Speed
       value: 20

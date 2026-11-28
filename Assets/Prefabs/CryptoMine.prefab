@@ -123,6 +123,7 @@ GameObject:
   - component: {fileID: 650773534071034144}
   - component: {fileID: 8642001855222235178}
   - component: {fileID: 5953924593495581740}
+  - component: {fileID: 2110715241019268216}
   m_Layer: 8
   m_Name: CryptoMine
   m_TagString: Untagged
@@ -164,6 +165,8 @@ MonoBehaviour:
     crypto: 0
     nanofiber: 50
     sustenance: 0
+  _NetTeam: 0
+  _NetHealth: 0
   size: {x: 1, y: 1}
   requiredTerrain: 1
 --- !u!114 &5953924593495581740
@@ -179,3 +182,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceNode
   type: 0
+--- !u!114 &2110715241019268216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6473626092630082228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 3398294665
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 8642001855222235178}
+  ForceRemoteRenderTimeframe: 0

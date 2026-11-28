@@ -123,6 +123,7 @@ GameObject:
   - component: {fileID: 8779066498950376813}
   - component: {fileID: 3983785731756782601}
   - component: {fileID: 275158152434349290}
+  - component: {fileID: 3033431287685530921}
   m_Layer: 8
   m_Name: NanofiberFactory
   m_TagString: Untagged
@@ -164,6 +165,8 @@ MonoBehaviour:
     crypto: 50
     nanofiber: 0
     sustenance: 0
+  _NetTeam: 0
+  _NetHealth: 0
   size: {x: 1, y: 1}
   requiredTerrain: 2
 --- !u!114 &275158152434349290
@@ -179,3 +182,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceNode
   type: 1
+--- !u!114 &3033431287685530921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8131171867756992237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 1305543203
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 3983785731756782601}
+  ForceRemoteRenderTimeframe: 0

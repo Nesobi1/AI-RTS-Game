@@ -5,6 +5,12 @@ public static class CommandService
 {
     public static bool Move(int team, IList<UnitScript> units, Vector3 point, float gap = 1f)
     {
+        if (NetworkGame.ShouldRelay)
+        {
+            NetworkGame.Instance.RPC_Move(team, NetworkGame.Ids(units), point, gap);
+            return true;
+        }
+
         List<UnitScript> own = Owned(team, units);
         if (own.Count == 0) return false;
 
@@ -21,6 +27,11 @@ public static class CommandService
     public static bool Attack(int team, IList<UnitScript> units, Entity target)
     {
         if (target == null || target.team == team || !IsKnown(team, target)) return false;
+        if (NetworkGame.ShouldRelay)
+        {
+            NetworkGame.Instance.RPC_Attack(team, NetworkGame.Ids(units), target.EntityId);
+            return true;
+        }
 
         List<UnitScript> own = Owned(team, units);
         foreach (UnitScript unit in own)
@@ -32,6 +43,11 @@ public static class CommandService
     {
         BuildingScript building = node != null ? node.GetComponent<BuildingScript>() : null;
         if (building == null || building.team != team) return false;
+        if (NetworkGame.ShouldRelay)
+        {
+            NetworkGame.Instance.RPC_Gather(team, NetworkGame.Ids(units), building.EntityId);
+            return true;
+        }
 
         bool any = false;
         foreach (UnitScript unit in Owned(team, units))
@@ -47,6 +63,11 @@ public static class CommandService
     public static bool Train(int team, BuildingScript building, UnitScript prefab)
     {
         if (building == null || building.team != team || prefab == null) return false;
+        if (NetworkGame.ShouldRelay)
+        {
+            NetworkGame.Instance.RPC_Train(team, building.EntityId, prefab.TypeName);
+            return true;
+        }
 
         UnitTrainer trainer = building.GetComponent<UnitTrainer>();
         if (trainer == null || !trainer.TrainableUnits.Contains(prefab)) return false;
@@ -56,6 +77,11 @@ public static class CommandService
     public static bool Research(int team, BuildingScript building)
     {
         if (building == null || building.team != team) return false;
+        if (NetworkGame.ShouldRelay)
+        {
+            NetworkGame.Instance.RPC_Research(team, building.EntityId);
+            return true;
+        }
 
         TechResearch research = building.GetComponent<TechResearch>();
         if (research == null || !research.CanResearch) return false;
@@ -63,26 +89,32 @@ public static class CommandService
         return research.InProgress;
     }
 
-    public static bool CanPlaceBuilding(int team, BuildingScript prefab, Vector2Int cell)
+    public static bool CanPlaceBuilding(int team, BuildingScript prefab, Vector2Int cell, int quarterTurns = 0)
     {
         WorldGrid grid = WorldGrid.Instance;
-        if (prefab == null || !grid.CanPlace(cell, prefab.Size, prefab.RequiredTerrain)) return false;
+        if (prefab == null) return false;
+        Vector2Int size = BuildingScript.RotatedSize(prefab.BaseSize, quarterTurns);
+        if (!grid.CanPlace(cell, size, prefab.RequiredTerrain)) return false;
         if (!ResourceManager.Instance.CanAfford(team, prefab.Cost)) return false;
 
-        Vector3 halfExtents = new Vector3(prefab.Size.x, 0, prefab.Size.y) * grid.CellSize / 2f;
+        Vector3 halfExtents = new Vector3(size.x, 0, size.y) * grid.CellSize / 2f;
         halfExtents.y = 2f;
-        Vector3 center = BuildingPosition(cell, prefab.Size) + Vector3.up * halfExtents.y;
+        Vector3 center = BuildingPosition(cell, size) + Vector3.up * halfExtents.y;
         return Physics.OverlapBox(center, halfExtents, Quaternion.identity, LayerMask.GetMask("Unit")).Length == 0;
     }
 
-    public static BuildingScript PlaceBuilding(int team, BuildingScript prefab, Vector2Int cell)
+    public static BuildingScript PlaceBuilding(int team, BuildingScript prefab, Vector2Int cell, int quarterTurns = 0)
     {
-        if (!CanPlaceBuilding(team, prefab, cell)) return null;
+        if (!CanPlaceBuilding(team, prefab, cell, quarterTurns)) return null;
+        if (NetworkGame.ShouldRelay)
+        {
+            NetworkGame.Instance.RPC_PlaceBuilding(team, prefab.TypeName, cell.x, cell.y, quarterTurns);
+            return null;
+        }
         if (!ResourceManager.Instance.TrySpend(team, prefab.Cost)) return null;
 
-        BuildingScript building = Object.Instantiate(prefab, BuildingPosition(cell, prefab.Size), Quaternion.identity);
-        building.team = team;
-        return building;
+        Vector2Int size = BuildingScript.RotatedSize(prefab.BaseSize, quarterTurns);
+        return NetworkGame.SpawnEntity(prefab, BuildingPosition(cell, size), team, Quaternion.Euler(0f, 90f * quarterTurns, 0f));
     }
 
     public static Vector3 BuildingPosition(Vector2Int cell, Vector2Int size)
@@ -95,9 +127,9 @@ public static class CommandService
     public static Entity FindEntity(int id)
     {
         foreach (UnitScript unit in UnitScript.all)
-            if (unit.Id == id) return unit;
+            if (unit.EntityId == id) return unit;
         foreach (BuildingScript building in BuildingScript.all)
-            if (building.Id == id) return building;
+            if (building.EntityId == id) return building;
         return null;
     }
 

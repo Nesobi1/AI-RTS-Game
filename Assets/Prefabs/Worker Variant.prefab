@@ -17,6 +17,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: health
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: fireRate
       value: 0
       objectReference: {fileID: 0}
@@ -27,10 +31,6 @@ PrefabInstance:
     - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: unitClass
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
-      propertyPath: health
-      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: sightRange
@@ -48,6 +48,26 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 64863aea39325424c871a6caf43e3ef6, type: 2}
+    - target: {fileID: 8798766015851417119, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: Flags
+      value: 262402
+      objectReference: {fileID: 0}
+    - target: {fileID: 8798766015851417119, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: SortKey
+      value: 1791406277
+      objectReference: {fileID: 0}
+    - target: {fileID: 8798766015851417119, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: NetworkedBehaviours.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8798766015851417119, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: 'NetworkedBehaviours.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6455324190117238909}
+    - target: {fileID: 8798766015851417119, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: 'NetworkedBehaviours.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6571085608867311343}
     - target: {fileID: 8920718783103542425, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: m_LocalPosition.x
       value: 238.96486
@@ -116,3 +136,25 @@ MonoBehaviour:
   carryCapacity: 50
   gatherTime: 5
   reach: 1.5
+--- !u!114 &6455324190117238909 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1582676711377245766, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+  m_PrefabInstance: {fileID: 5504286270815211067}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951630186102747172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 158639473, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkTransform
+--- !u!114 &6571085608867311343 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+  m_PrefabInstance: {fileID: 5504286270815211067}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951630186102747172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5abd74aa87b737841bb412c268e0154f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitScript

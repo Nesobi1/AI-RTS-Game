@@ -13,29 +13,33 @@ public class MapGenerator : MonoBehaviour
     [SerializeField] private float baseClearance = 8f;
     [SerializeField] private int mapSeed = 0;
     [SerializeField] private Transform cameraRig;
-    [SerializeField] private int playerTeam = 0;
 
     private WorldGrid grid;
     private Vector2Int[] baseCenters = new Vector2Int[2];
 
     private static readonly Vector2Int[] Directions = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
-    void Start()
+    public int PickSeed()
+    {
+        return mapSeed != 0 ? mapSeed : Random.Range(1, int.MaxValue);
+    }
+
+    public void Generate(int seed, bool spawnTownCenters, int playerTeam)
     {
         grid = WorldGrid.Instance;
-        if (mapSeed != 0) Random.InitState(mapSeed);
+        Random.InitState(seed);
 
-        SpawnTownCenters();
+        SetupTownCenters(spawnTownCenters, playerTeam);
         GenerateResources();
     }
 
-    private void SpawnTownCenters()
+    private void SetupTownCenters(bool spawn, int playerTeam)
     {
         Vector2Int size = townCenterPrefab.Size;
         Vector2Int mirrored = new Vector2Int(grid.Width - baseCell.x - size.x, grid.Height - baseCell.y - size.y);
 
-        SpawnTownCenter(baseCell, size, 0);
-        SpawnTownCenter(mirrored, size, 1);
+        SetupTownCenter(baseCell, size, 0, spawn, playerTeam);
+        SetupTownCenter(mirrored, size, 1, spawn, playerTeam);
 
         baseCenters[0] = baseCell + size / 2;
         baseCenters[1] = mirrored + size / 2;
@@ -43,16 +47,21 @@ public class MapGenerator : MonoBehaviour
 
     }
 
-    private void SpawnTownCenter(Vector2Int start, Vector2Int size, int team)
+    private void SetupTownCenter(Vector2Int start, Vector2Int size, int team, bool spawn, int playerTeam)
     {
         Vector3 corner = grid.GetCellCenter(start.x, start.y) - new Vector3(grid.CellSize, 0, grid.CellSize) / 2f;
         Vector3 position = corner + new Vector3(size.x, 0, size.y) * grid.CellSize / 2f;
 
-        BuildingScript townCenter = Instantiate(townCenterPrefab, position, Quaternion.identity);
-        townCenter.team = team;
+        if (spawn)
+            NetworkGame.SpawnEntity(townCenterPrefab, position, team);
 
         if (team == playerTeam)
+        {
             cameraRig.position = new Vector3(position.x, cameraRig.position.y, position.z);
+            Vector3 toCenter = -position;
+            toCenter.y = 0f;
+            cameraRig.rotation = Quaternion.LookRotation(toCenter);
+        }
     }
 
     private void GenerateResources()

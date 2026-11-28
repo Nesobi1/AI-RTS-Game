@@ -38,8 +38,7 @@ public class UnitTrainer : MonoBehaviour
             yield return new WaitForSeconds(prefab.TrainTime);
             queue.Dequeue();
 
-            UnitScript unit = Instantiate(prefab, spawnPoint.position, Quaternion.identity);
-            unit.team = building.team;
+            NetworkGame.SpawnEntity(prefab, spawnPoint.position, building.team);
         }
         trainingRoutine = null;
     }

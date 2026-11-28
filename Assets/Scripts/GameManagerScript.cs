@@ -27,6 +27,11 @@ public class GameManagerScript : MonoBehaviour
     public BuildingScript SelectedBuilding => selectedBuilding;
     public int PlayerTeam => playerTeam;
 
+    public void SetPlayerTeam(int team)
+    {
+        playerTeam = team;
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -37,6 +42,7 @@ public class GameManagerScript : MonoBehaviour
     void Update()
     {
         if (placer.IsPlacing) return;
+        if (MatchManager.Instance == null || MatchManager.Instance.IsOver) return;
         selectedUnits.RemoveAll(u => u == null);
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {

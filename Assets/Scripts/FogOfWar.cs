@@ -184,7 +184,7 @@ public class FogOfWar : MonoBehaviour
 
         return new Ghost
         {
-            id = building.Id,
+            id = building.EntityId,
             type = building.TypeName,
             position = building.transform.position,
             visual = visual

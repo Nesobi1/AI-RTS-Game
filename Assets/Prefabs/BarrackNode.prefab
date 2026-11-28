@@ -262,6 +262,7 @@ GameObject:
   - component: {fileID: 3716056135964073689}
   - component: {fileID: 3644149732674971984}
   - component: {fileID: 7844622566976427035}
+  - component: {fileID: 1648012606884558741}
   m_Layer: 8
   m_Name: BarrackNode
   m_TagString: Untagged
@@ -305,6 +306,8 @@ MonoBehaviour:
     crypto: 50
     nanofiber: 200
     sustenance: 0
+  _NetTeam: 0
+  _NetHealth: 0
   size: {x: 3, y: 1}
   requiredTerrain: 0
 --- !u!114 &3644149732674971984
@@ -343,3 +346,23 @@ MonoBehaviour:
     sustenance: 0
   researchTime: 20
   damageBonus: 0.25
+--- !u!114 &1648012606884558741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5872754225614528644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 2322819902
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 3716056135964073689}
+  ForceRemoteRenderTimeframe: 0

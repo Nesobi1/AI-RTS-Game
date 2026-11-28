@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 1942242186076602552}
   - component: {fileID: 5340632639035456982}
   - component: {fileID: 3682353151738424837}
+  - component: {fileID: 4750679842208694161}
   m_Layer: 8
   m_Name: TownCenterNode
   m_TagString: Untagged
@@ -86,6 +87,8 @@ MonoBehaviour:
     crypto: 0
     nanofiber: 0
     sustenance: 0
+  _NetTeam: 0
+  _NetHealth: 0
   size: {x: 3, y: 3}
   requiredTerrain: 0
 --- !u!114 &5340632639035456982
@@ -115,6 +118,26 @@ MonoBehaviour:
   trainableUnits:
   - {fileID: 6571085608867311343, guid: 4a2b6eda9c83a4d44b8ed468fab68504, type: 3}
   spawnPoint: {fileID: 3992845818266928413}
+--- !u!114 &4750679842208694161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3072463296228584292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 1275513007
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 1942242186076602552}
+  ForceRemoteRenderTimeframe: 0
 --- !u!1 &6329986895127926074
 GameObject:
   m_ObjectHideFlags: 0

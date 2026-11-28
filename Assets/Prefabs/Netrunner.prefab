@@ -9,6 +9,22 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: range
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: damage
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: health
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: fireRate
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: trainTime
       value: 10
       objectReference: {fileID: 0}
@@ -17,28 +33,8 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
-      propertyPath: health
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
-      propertyPath: damage
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
-      propertyPath: fireRate
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
-      propertyPath: range
-      value: 70
-      objectReference: {fileID: 0}
-    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: sightRange
       value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 8779228274652961917, guid: 3217731ebe41792458c13612b86d4556, type: 3}
-      propertyPath: m_Speed
-      value: 33
       objectReference: {fileID: 0}
     - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: cost.crypto
@@ -56,6 +52,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 6a56cf3f09515b047b18ef5fe1574a3c, type: 2}
+    - target: {fileID: 8779228274652961917, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: m_Speed
+      value: 33
+      objectReference: {fileID: 0}
+    - target: {fileID: 8798766015851417119, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: SortKey
+      value: 228195047
+      objectReference: {fileID: 0}
     - target: {fileID: 8920718783103542425, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: m_LocalScale.y
       value: 1.5

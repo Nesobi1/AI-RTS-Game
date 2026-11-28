@@ -17,7 +17,8 @@ public class MatchManager : MonoBehaviour
 
     IEnumerator Start()
     {
-        yield return new WaitForSeconds(1f);
+        while (FindObjectsByType<DropOff>().Length < 2)
+            yield return new WaitForSeconds(0.5f);
 
         while (!IsOver)
         {
@@ -43,7 +44,6 @@ public class MatchManager : MonoBehaviour
 
         int playerTeam = FindAnyObjectByType<GameManagerScript>().PlayerTeam;
         ShowResult(winner == playerTeam ? "VICTORY" : "DEFEAT");
-        Time.timeScale = 0f;
     }
 
     private void ShowResult(string message)

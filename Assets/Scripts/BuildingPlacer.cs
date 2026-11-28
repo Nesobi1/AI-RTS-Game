@@ -8,7 +8,13 @@ public class BuildingPlacer : MonoBehaviour
     [SerializeField] private WorldGrid grid;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask unitLayer;
-    [SerializeField] private int playerTeam = 0;
+    private GameManagerScript gameManager;
+    private int playerTeam => gameManager != null ? gameManager.PlayerTeam : 0;
+
+    void Awake()
+    {
+        gameManager = FindAnyObjectByType<GameManagerScript>();
+    }
 
     [SerializeField] private Material ghostMaterial;
     [SerializeField] private Color validColor = new Color(0f, 1f, 0f, 0.4f);
@@ -16,6 +22,7 @@ public class BuildingPlacer : MonoBehaviour
     private Material ghostInstance;
 
     private BuildingScript currentPrefab;
+    private int quarterTurns;
     private GameObject ghost;
 
     public bool IsPlacing => ghost != null;
@@ -27,7 +34,7 @@ public class BuildingPlacer : MonoBehaviour
         currentPrefab = prefab;
         ghost = Instantiate(prefab).gameObject;
 
-        Destroy(ghost.GetComponent<BuildingScript>());
+        foreach (MonoBehaviour behaviour in ghost.GetComponentsInChildren<MonoBehaviour>()) Destroy(behaviour);
         foreach (Collider c in ghost.GetComponentsInChildren<Collider>()) Destroy(c);
         foreach (NavMeshObstacle o in ghost.GetComponentsInChildren<NavMeshObstacle>()) Destroy(o);
 
@@ -52,14 +59,18 @@ public class BuildingPlacer : MonoBehaviour
         Vector2Int cell = grid.WorldToCell(hit.point);
         if (!grid.IsInside(cell.x, cell.y)) return;
 
-        ghost.transform.position = CommandService.BuildingPosition(cell, currentPrefab.Size);
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+            quarterTurns = (quarterTurns + 1) % 4;
 
-        bool valid = CommandService.CanPlaceBuilding(playerTeam, currentPrefab, cell);
+        Vector2Int size = BuildingScript.RotatedSize(currentPrefab.BaseSize, quarterTurns);
+        ghost.transform.SetPositionAndRotation(CommandService.BuildingPosition(cell, size), Quaternion.Euler(0f, 90f * quarterTurns, 0f));
+
+        bool valid = CommandService.CanPlaceBuilding(playerTeam, currentPrefab, cell, quarterTurns);
         ghostInstance.color = valid ? validColor : invalidColor;
 
         if (valid && Mouse.current.leftButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject())
         {
-            CommandService.PlaceBuilding(playerTeam, currentPrefab, cell);
+            CommandService.PlaceBuilding(playerTeam, currentPrefab, cell, quarterTurns);
             Destroy(ghost);
         }
     }
