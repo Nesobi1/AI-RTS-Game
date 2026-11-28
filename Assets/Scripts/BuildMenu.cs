@@ -9,12 +9,13 @@ public class BuildMenu : MonoBehaviour
     [SerializeField] private Button buttonTemplate;
     [SerializeField] private BuildingPlacer placer;
     [SerializeField] private List<BuildingScript> buildings;
+    [SerializeField] private Transform content;
 
     void Start()
     {
         foreach (BuildingScript building in buildings)
         {
-            Button button = Instantiate(buttonTemplate, buildPanel.transform);
+            Button button = Instantiate(buttonTemplate, content);
             button.GetComponentInChildren<TMP_Text>().text = building.name;
             button.onClick.AddListener(() => placer.StartPlacing(building));
         }

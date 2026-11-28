@@ -4,7 +4,8 @@ public class Entity : MonoBehaviour
 {
     public int team = 0;
     [SerializeField] protected float health = 100f;
-
+    [SerializeField] private Cost cost;
+    public Cost Cost => cost;
     public bool IsAlive => health > 0;
 
     public virtual void TakeDamage(float damage, Entity attacker)

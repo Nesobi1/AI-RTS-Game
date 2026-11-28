@@ -272,14 +272,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5abd74aa87b737841bb412c268e0154f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitScript
-  selectionRing: {fileID: 9174285531436458539}
-  tracer: {fileID: 5493000510081412343}
   team: 0
   health: 100
+  cost:
+    crypto: 50
+    nanofiber: 0
+    sustenance: 5
+  selectionRing: {fileID: 9174285531436458539}
+  tracer: {fileID: 5493000510081412343}
   damage: 20
   fireRate: 0.5
   range: 50
   sightRange: 75
+  trainTime: 5
 --- !u!195 &8779228274652961917
 NavMeshAgent:
   m_ObjectHideFlags: 0

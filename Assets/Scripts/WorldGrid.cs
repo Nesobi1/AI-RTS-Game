@@ -11,6 +11,9 @@ public class WorldGrid : MonoBehaviour
     public float CellSize => cellSize;
     private Vector3 origin;
     private Cell[,] cells;
+    public int Width => width;
+    public int Height => height;
+    public Cell GetCell(int x, int z) => cells[x, z];
 
     [SerializeField] private Transform debugCube;
     [SerializeField] private LayerMask groundLayer;
@@ -88,13 +91,13 @@ public class WorldGrid : MonoBehaviour
         }
     }
 
-    public bool CanPlace(Vector2Int start, Vector2Int size)
+    public bool CanPlace(Vector2Int start, Vector2Int size, TerrainType required)
     {
         for (int x = start.x; x < start.x + size.x; x++)
             for (int z = start.y; z < start.y + size.y; z++)
             {
                 if (!IsInside(x, z)) return false;
-                if (cells[x, z].terrain != TerrainType.Empty) return false;
+                if (cells[x, z].terrain != required) return false;
                 if (cells[x, z].occupant != null) return false;
             }
         return true;

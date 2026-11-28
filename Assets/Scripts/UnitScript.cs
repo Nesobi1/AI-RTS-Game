@@ -21,6 +21,9 @@ public class UnitScript : Entity
     [SerializeField] private float fireRate = 0.5f;
     [SerializeField] private float range = 50f;
     [SerializeField] private float sightRange = 75f;
+    [SerializeField] private float trainTime = 5f;
+    public float TrainTime => trainTime;
+    public NavMeshAgent Agent => agent;
 
     private UnitScript currentTarget;
     private Coroutine currentOrder;
@@ -116,6 +119,20 @@ public class UnitScript : Entity
             Attack(next);
         else
             currentOrder = null;
+    }
+
+    public void StartOrder(IEnumerator routine)
+    {
+        if (currentOrder != null) StopCoroutine(currentOrder);
+        tracer.enabled = false;
+        currentOrder = StartCoroutine(RunOrder(routine));
+    }
+
+    private IEnumerator RunOrder(IEnumerator routine)
+    {
+        yield return null;
+        yield return routine;
+        currentOrder = null;
     }
 
     private Entity FindNearestEnemy(float searchRange)

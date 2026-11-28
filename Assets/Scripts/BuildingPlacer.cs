@@ -58,7 +58,7 @@ public class BuildingPlacer : MonoBehaviour
         Vector3 offset = new Vector3(size.x, 0, size.y) * grid.CellSize / 2f;
         ghost.transform.position = corner + offset;
 
-        bool valid = grid.CanPlace(cell, size);
+        bool valid = grid.CanPlace(cell, size, currentPrefab.RequiredTerrain);
 
         if (valid)
         {
@@ -71,7 +71,7 @@ public class BuildingPlacer : MonoBehaviour
         }
         ghostInstance.color = valid ? validColor : invalidColor;
 
-        if (valid && Mouse.current.leftButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject())
+        if (valid && Mouse.current.leftButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject() && ResourceManager.Instance.TrySpend(playerTeam, currentPrefab.Cost))
         {
             BuildingScript building = Instantiate(currentPrefab, ghost.transform.position, Quaternion.identity);
             building.team = playerTeam;

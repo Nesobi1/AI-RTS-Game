@@ -5,6 +5,8 @@ public class BuildingScript : Entity
     [SerializeField] private Vector2Int size = new Vector2Int(2, 2);
     public Vector2Int Size => size;
     private Vector2Int startCell;
+    [SerializeField] private TerrainType requiredTerrain = TerrainType.Empty;
+    public TerrainType RequiredTerrain => requiredTerrain;
 
     void Start()
     {

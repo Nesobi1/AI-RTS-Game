@@ -8,6 +8,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: trainTime
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: cost.crypto
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 1680415199933735124, guid: 3217731ebe41792458c13612b86d4556, type: 3}
+      propertyPath: cost.sustenance
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 4708506467772235295, guid: 3217731ebe41792458c13612b86d4556, type: 3}
       propertyPath: m_Name
       value: Netrunner
