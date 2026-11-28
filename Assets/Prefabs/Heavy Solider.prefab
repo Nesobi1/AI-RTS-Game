@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 756003368429015254, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
+      propertyPath: m_Speed
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 3551064091949000558, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -69,28 +73,28 @@ PrefabInstance:
       value: Heavy Solider
       objectReference: {fileID: 0}
     - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
-      propertyPath: trainTime
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
-      propertyPath: unitClass
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
-      propertyPath: health
-      value: 350
+      propertyPath: range
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
       propertyPath: damage
       value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
+      propertyPath: health
+      value: 350
+      objectReference: {fileID: 0}
+    - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
       propertyPath: fireRate
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
-      propertyPath: range
-      value: 40
+      propertyPath: trainTime
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
+      propertyPath: unitClass
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7276057983300349055, guid: 561053e606d55364da6433b8fd3b9770, type: 3}
       propertyPath: sightRange

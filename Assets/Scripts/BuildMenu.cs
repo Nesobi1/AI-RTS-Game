@@ -10,6 +10,7 @@ public class BuildMenu : MonoBehaviour
     [SerializeField] private BuildingPlacer placer;
     [SerializeField] private List<BuildingScript> buildings;
     [SerializeField] private Transform content;
+    public IReadOnlyList<BuildingScript> Buildings => buildings;
 
     void Start()
     {

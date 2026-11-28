@@ -25,6 +25,24 @@ class ActionPlan(BaseModel):
     actions: list[Action] = Field(max_length=MAX_ACTIONS)
 
 
+FIELDS_BY_TYPE = {
+    "TRAIN": {"unit_type", "count"},
+    "BUILD": {"building_type"},
+    "GATHER": {"resource", "count"},
+    "RESEARCH": {"tech"},
+    "ATTACK": {"target_id"},
+    "DEFEND": set(),
+}
+OPTIONAL_FIELDS = {"unit_type", "count", "building_type", "resource", "tech", "target_id"}
+
+
+def clean_plan(plan: ActionPlan) -> ActionPlan:
+    for action in plan.actions:
+        for field in OPTIONAL_FIELDS - FIELDS_BY_TYPE[action.type]:
+            setattr(action, field, None)
+    return plan
+
+
 def export_schema():
     path = ROOT / "schema" / "action_plan.schema.json"
     path.write_text(json.dumps(ActionPlan.model_json_schema(), indent=2), encoding="utf-8")

@@ -41,6 +41,7 @@ public class CameraScript : MonoBehaviour
 
     void Update()
     {
+        if (AICommander.IsTyping) return;
         HandleMovement();
         HandleRotation();
         HandleZoom();

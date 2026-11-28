@@ -11,5 +11,6 @@ public static class SystemsBootstrap
         systems.AddComponent<MatchManager>();
         systems.AddComponent<FogOfWar>();
         systems.AddComponent<SnapshotDebug>();
+        systems.AddComponent<AICommander>();
     }
 }

@@ -26,6 +26,7 @@ public class UnitScript : Entity
     public float TrainTime => trainTime;
     public NavMeshAgent Agent => agent;
     public bool IsIdle => currentOrder == null;
+    public bool CanAttack => damage > 0;
 
     private UnitScript currentTarget;
     private Coroutine currentOrder;
@@ -77,6 +78,7 @@ public class UnitScript : Entity
 
     public void Attack(Entity target)
     {
+        if (!CanAttack) return;
         Debug.Log($"{name} attacking {target.name} (team {target.team})");
         if (currentOrder != null) StopCoroutine(currentOrder);
         currentOrder = StartCoroutine(AttackRoutine(target));
