@@ -7,6 +7,18 @@ public class Entity : MonoBehaviour
     [SerializeField] private Cost cost;
     public Cost Cost => cost;
     public bool IsAlive => health > 0;
+    public float Health => health;
+
+    private static int nextId;
+    private int id;
+    public int Id => id != 0 ? id : (id = ++nextId);
+    public string TypeName => this is UnitScript unit ? unit.Class.ToString() : name.Replace("(Clone)", "").Replace("Node", "").Trim();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetIds()
+    {
+        nextId = 0;
+    }
 
     public virtual void TakeDamage(float damage, Entity attacker)
     {

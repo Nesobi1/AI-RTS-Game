@@ -4,6 +4,14 @@ using UnityEngine;
 
 public class FogOfWar : MonoBehaviour
 {
+    public class Ghost
+    {
+        public int id;
+        public string type;
+        public Vector3 position;
+        public GameObject visual;
+    }
+
     public static FogOfWar Instance { get; private set; }
 
     [SerializeField] private float buildingSight = 60f;
@@ -18,10 +26,19 @@ public class FogOfWar : MonoBehaviour
     private Texture2D texture;
     private Color32[] pixels;
     private readonly HashSet<BuildingScript> seenBuildings = new HashSet<BuildingScript>();
-    private readonly Dictionary<BuildingScript, GameObject> ghosts = new Dictionary<BuildingScript, GameObject>();
-    private readonly List<(Vector3 position, GameObject visual)> orphanGhosts = new List<(Vector3, GameObject)>();
+    private readonly Dictionary<BuildingScript, Ghost> ghosts = new Dictionary<BuildingScript, Ghost>();
+    private readonly List<Ghost> orphanGhosts = new List<Ghost>();
 
     public int Team => team;
+
+    public IEnumerable<Ghost> RememberedBuildings
+    {
+        get
+        {
+            foreach (Ghost ghost in ghosts.Values) yield return ghost;
+            foreach (Ghost ghost in orphanGhosts) yield return ghost;
+        }
+    }
 
     void Awake()
     {
@@ -64,7 +81,6 @@ public class FogOfWar : MonoBehaviour
             if (building.team != team) UpdateBuilding(building);
 
         UpdateGhosts();
-
         UpdateTexture();
     }
 
@@ -92,11 +108,20 @@ public class FogOfWar : MonoBehaviour
         return grid.IsInside(cell.x, cell.y) && visible[cell.x, cell.y];
     }
 
+    public bool IsExplored(int x, int z)
+    {
+        return grid.IsInside(x, z) && explored[x, z];
+    }
+
+    public bool IsKnown(Entity entity)
+    {
+        if (entity.team == team || IsVisible(entity.transform.position)) return true;
+        return entity is BuildingScript building && seenBuildings.Contains(building);
+    }
+
     private void UpdateBuilding(BuildingScript building)
     {
-        bool isVisible = IsVisible(building.transform.position);
-
-        if (isVisible)
+        if (IsVisible(building.transform.position))
         {
             seenBuildings.Add(building);
             RemoveGhost(building);
@@ -112,14 +137,13 @@ public class FogOfWar : MonoBehaviour
     private void UpdateGhosts()
     {
         List<BuildingScript> destroyed = new List<BuildingScript>();
-        foreach (KeyValuePair<BuildingScript, GameObject> pair in ghosts)
+        foreach (KeyValuePair<BuildingScript, Ghost> pair in ghosts)
             if (pair.Key == null) destroyed.Add(pair.Key);
 
         foreach (BuildingScript building in destroyed)
         {
-            GameObject visual = ghosts[building];
+            orphanGhosts.Add(ghosts[building]);
             ghosts.Remove(building);
-            orphanGhosts.Add((visual.transform.position, visual));
         }
 
         seenBuildings.RemoveWhere(b => b == null);
@@ -134,16 +158,16 @@ public class FogOfWar : MonoBehaviour
 
     private void RemoveGhost(BuildingScript building)
     {
-        if (!ghosts.TryGetValue(building, out GameObject visual)) return;
-        Destroy(visual);
+        if (!ghosts.TryGetValue(building, out Ghost ghost)) return;
+        Destroy(ghost.visual);
         ghosts.Remove(building);
     }
 
-    private GameObject CreateGhost(BuildingScript building)
+    private Ghost CreateGhost(BuildingScript building)
     {
-        GameObject ghost = new GameObject("Ghost " + building.name);
-        ghost.transform.SetParent(transform);
-        ghost.transform.position = building.transform.position;
+        GameObject visual = new GameObject("Ghost " + building.name);
+        visual.transform.SetParent(transform);
+        visual.transform.position = building.transform.position;
 
         foreach (MeshRenderer source in building.GetComponentsInChildren<MeshRenderer>(true))
         {
@@ -153,18 +177,18 @@ public class FogOfWar : MonoBehaviour
             GameObject part = new GameObject("Part", typeof(MeshFilter), typeof(MeshRenderer));
             part.transform.SetPositionAndRotation(source.transform.position, source.transform.rotation);
             part.transform.localScale = source.transform.lossyScale;
-            part.transform.SetParent(ghost.transform, true);
+            part.transform.SetParent(visual.transform, true);
             part.GetComponent<MeshFilter>().sharedMesh = filter.sharedMesh;
             part.GetComponent<MeshRenderer>().sharedMaterials = source.sharedMaterials;
         }
 
-        return ghost;
-    }
-
-    public bool IsKnown(Entity entity)
-    {
-        if (entity.team == team || IsVisible(entity.transform.position)) return true;
-        return entity is BuildingScript building && seenBuildings.Contains(building);
+        return new Ghost
+        {
+            id = building.Id,
+            type = building.TypeName,
+            position = building.transform.position,
+            visual = visual
+        };
     }
 
     private void SetHidden(Entity entity, bool hidden)

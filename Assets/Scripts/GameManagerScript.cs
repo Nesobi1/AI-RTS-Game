@@ -118,43 +118,11 @@ public class GameManagerScript : MonoBehaviour
                 ResourceNode node = hit.collider.GetComponentInParent<ResourceNode>();
 
                 if (node != null && target != null && target.team == playerTeam)
-                {
-                    foreach (UnitScript unit in selectedUnits)
-                    {
-                        Gatherer gatherer = unit.GetComponent<Gatherer>();
-                        if (gatherer != null) gatherer.Gather(node);
-                    }
-                }
+                    CommandService.Gather(playerTeam, selectedUnits, node);
                 else if (target != null && target.team != playerTeam)
-                {
-
-                    if (FogOfWar.Instance == null || FogOfWar.Instance.IsKnown(target))
-                    {
-                        foreach(UnitScript unit in selectedUnits)
-                        {
-                            unit.Attack(target);
-                        }
-                    }
-                }else if (target != null)
-                {
-
-                }
-
-                else
-                {
-                    float maxRadius = 0f;
-                    foreach (UnitScript unit in selectedUnits)
-                        maxRadius = Mathf.Max(maxRadius, unit.Radius);
-
-                    float spacing = maxRadius * 2f + formationGap;
-                    List<Vector3> positions = getFormationPositions(hit.point, selectedUnits.Count, spacing);
-                    for (int i = 0; i < selectedUnits.Count; i++)
-                    {
-                        selectedUnits[i].MoveTo(positions[i]);
-                    }
-                }
-
-
+                    CommandService.Attack(playerTeam, selectedUnits, target);
+                else if (target == null)
+                    CommandService.Move(playerTeam, selectedUnits, hit.point, formationGap);
             }
         }
     }
@@ -180,25 +148,5 @@ public class GameManagerScript : MonoBehaviour
             unit.SetSelected(false);
         }
         selectedUnits.Clear();
-    }
-
-    List<Vector3> getFormationPositions(Vector3 center, int count, float spacing)
-    {
-        List<Vector3> positions = new List<Vector3>();
-
-        int columns = Mathf.CeilToInt(Mathf.Sqrt(count));
-        int rows = Mathf.CeilToInt(count / (float)columns);
-
-        for(int i = 0; i<count; i++)
-        {
-            int row = i / columns;
-            int col = i % columns;
-            float x = (col - (columns - 1) / 2f) * spacing;
-            float z = (row - (rows - 1) / 2f) * spacing;
-
-            positions.Add(center + new Vector3(x, 0f, z));
-        }
-
-        return positions;
     }
 }

@@ -52,28 +52,14 @@ public class BuildingPlacer : MonoBehaviour
         Vector2Int cell = grid.WorldToCell(hit.point);
         if (!grid.IsInside(cell.x, cell.y)) return;
 
-        Vector2Int size = currentPrefab.Size;
-        Vector3 corner = grid.GetCellCenter(cell.x, cell.y) - new Vector3(grid.CellSize, 0, grid.CellSize) / 2f;
-        Vector3 offset = new Vector3(size.x, 0, size.y) * grid.CellSize / 2f;
-        ghost.transform.position = corner + offset;
+        ghost.transform.position = CommandService.BuildingPosition(cell, currentPrefab.Size);
 
-        bool valid = grid.CanPlace(cell, size, currentPrefab.RequiredTerrain);
-
-        if (valid)
-        {
-            Vector3 halfExtents = new Vector3(size.x, 0, size.y) * grid.CellSize / 2f;
-            halfExtents.y = 2f;
-            Vector3 center = ghost.transform.position + Vector3.up * halfExtents.y;
-
-            if (Physics.OverlapBox(center, halfExtents, Quaternion.identity, unitLayer).Length > 0)
-                valid = false;
-        }
+        bool valid = CommandService.CanPlaceBuilding(playerTeam, currentPrefab, cell);
         ghostInstance.color = valid ? validColor : invalidColor;
 
-        if (valid && Mouse.current.leftButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject() && ResourceManager.Instance.TrySpend(playerTeam, currentPrefab.Cost))
+        if (valid && Mouse.current.leftButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject())
         {
-            BuildingScript building = Instantiate(currentPrefab, ghost.transform.position, Quaternion.identity);
-            building.team = playerTeam;
+            CommandService.PlaceBuilding(playerTeam, currentPrefab, cell);
             Destroy(ghost);
         }
     }

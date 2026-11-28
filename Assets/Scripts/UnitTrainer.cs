@@ -19,12 +19,15 @@ public class UnitTrainer : MonoBehaviour
     }
 
 
-    public void Train(UnitScript prefab)
+    public int QueueCount => queue.Count;
+
+    public bool Train(UnitScript prefab)
     {
-        if (!ResourceManager.Instance.TrySpend(building.team, prefab.Cost)) return;
+        if (!ResourceManager.Instance.TrySpend(building.team, prefab.Cost)) return false;
         queue.Enqueue(prefab);
         if (trainingRoutine == null)
             trainingRoutine = StartCoroutine(TrainRoutine());
+        return true;
     }
 
     private IEnumerator TrainRoutine()

@@ -34,13 +34,14 @@ public class TrainMenu : MonoBehaviour
         }
 
         trainPanel.SetActive(true);
+        BuildingScript building = shownBuilding;
         if (trainer != null)
         {
             foreach (UnitScript unit in trainer.TrainableUnits)
             {
                 Button button = Instantiate(buttonTemplate, content);
                 button.GetComponentInChildren<TMP_Text>().text = unit.name;
-                button.onClick.AddListener(() => trainer.Train(unit));
+                button.onClick.AddListener(() => CommandService.Train(building.team, building, unit));
             }
         }
 
@@ -50,7 +51,7 @@ public class TrainMenu : MonoBehaviour
             button.GetComponentInChildren<TMP_Text>().text = "Research " + research.TechName;
             button.onClick.AddListener(() =>
             {
-                research.Research();
+                CommandService.Research(building.team, building);
                 Rebuild();
             });
         }

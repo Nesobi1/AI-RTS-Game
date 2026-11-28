@@ -25,6 +25,7 @@ public class UnitScript : Entity
     public float SightRange => sightRange;
     public float TrainTime => trainTime;
     public NavMeshAgent Agent => agent;
+    public bool IsIdle => currentOrder == null;
 
     private UnitScript currentTarget;
     private Coroutine currentOrder;

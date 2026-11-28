@@ -10,5 +10,6 @@ public static class SystemsBootstrap
         GameObject systems = new GameObject("Systems");
         systems.AddComponent<MatchManager>();
         systems.AddComponent<FogOfWar>();
+        systems.AddComponent<SnapshotDebug>();
     }
 }
